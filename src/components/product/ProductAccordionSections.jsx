@@ -12,6 +12,8 @@ const ProductAccordionSections = ({
   description,
   benefitsParagraphs,
   howToUseSteps,
+  returnExchange,
+  disclaimer,
 }) => {
   return (
     <div className="space-y-3">
@@ -76,26 +78,21 @@ const ProductAccordionSections = ({
         </AccordionSection>
       )}
 
-      {/* Return and Exchange – static */}
-      <AccordionSection title="Return and Exchange" icon={RefreshCcw}>
-        <p className="text-gray-700 leading-relaxed">
-          Returns are applicable within 30 days and only apply to defective,
-          damaged, or incorrect products in unused condition with original
-          packaging. Note: Natural variations in Rudraksha or gemstones are not
-          defects. Non-returnable items include any used, altered, or
-          personalized items. Refunds incur $100 fee but also available through
-          store credit. Please get in touch with the "Customer Support" for any
-          query/assistance.
-        </p>
-      </AccordionSection>
+      {returnExchange && (
+        <AccordionSection title="Return and Exchange" icon={RefreshCcw}>
+          <p className="whitespace-pre-line text-gray-700 leading-relaxed">
+            {returnExchange}
+          </p>
+        </AccordionSection>
+      )}
 
-      {/* Disclaimer – static */}
-      <AccordionSection title="Disclaimer" icon={AlertTriangle}>
-        <p className="text-gray-700 leading-relaxed">
-          Images are for reference only. There's no guarantee of the
-          effectiveness of the product.
-        </p>
-      </AccordionSection>
+      {disclaimer && (
+        <AccordionSection title="Disclaimer" icon={AlertTriangle}>
+          <p className="whitespace-pre-line text-gray-700 leading-relaxed">
+            {disclaimer}
+          </p>
+        </AccordionSection>
+      )}
     </div>
   );
 };

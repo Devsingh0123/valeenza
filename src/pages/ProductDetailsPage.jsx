@@ -192,6 +192,8 @@ const ProductDetailsPage = () => {
     return <div className="text-center py-10">Product not found</div>;
 
   // ----- Data Extraction from API -----
+  const returnExchange = product.return_exchange?.trim();
+  const disclaimer = product.disclaimer?.trim();
   const baseAfterPrice = Number(product?.after_price) || 0;
   const baseBeforePrice = Number(product?.before_price) || 0;
 
@@ -787,11 +789,15 @@ const ProductDetailsPage = () => {
             {/* Accordion Sections – Product details */}
             {(benefitsParagraphs.length > 0 ||
               howToUseSteps.length > 0 ||
-              product?.description) && (
+              product?.description ||
+              returnExchange ||
+              disclaimer) && (
               <ProductAccordionSections
                 description={product?.description}
                 benefitsParagraphs={benefitsParagraphs}
                 howToUseSteps={howToUseSteps}
+                returnExchange={returnExchange}
+                disclaimer={disclaimer}
               />
             )}
           </div>
